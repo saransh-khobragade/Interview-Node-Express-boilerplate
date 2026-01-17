@@ -1,37 +1,30 @@
-const users = [];
+const users = []
 
-const getUsers = () => {
-  return users;
+const getUsers = async () => {
+  return users
 };
 
-const getUserById = (id) => {
-  return users.find((x) => x.id === parseInt(id));
+const getUserById = async (id) => {
+  const userId = parseInt(id);
+  return users.find(x=>x.id === userId);
 };
 
-const createUser = (user) => {
-  const newUser = { id: users.length + 1, ...user };
-  users.push(newUser);
-  return newUser;
+const createUser = async (user) => {
+  return users.push({id:users.length+1,...user})
 };
 
-const updateUser = (id,payload) => {
-  const index = users.findIndex((x) => x.id === parseInt(id));
-  if (index !== -1) {
-    users[index] = { id: parseInt(id), ...payload };
-    return users[index];
-  } else {
-    throw new Error("User not found");
-  }
+const updateUser = async (id, payload) => {
+  const userId = parseInt(id);
+  const index = users.find(x=>x.id === userId);
+  
+  return users[index] = payload
 };
 
-const deleteUser = (id) => {
-  const index = users.findIndex((u) => u.id === parseInt(id));
-  if (index !== -1) {
-    users.splice(index, 1);
-    return true;
-  } else {
-    throw new Error("User not found");
-  }
+const deleteUser = async (id) => {
+  const userId = parseInt(id);
+  const index = users.find(x=>x.id === userId);
+  
+  return users.splice(index,1);
 };
 
 export { getUsers, getUserById, createUser, updateUser, deleteUser };

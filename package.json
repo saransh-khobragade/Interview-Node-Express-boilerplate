@@ -2,14 +2,21 @@
   "name": "crud-api",
   "version": "1.0.0",
   "main": "server.js",
-  "license":"Apache-2.0",
+  "license": "Apache-2.0",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push"
   },
   "type": "module",
   "dependencies": {
-    "express": "^4.18.2",
+    "@prisma/client": "^6.15.0",
     "body-parser": "^1.20.2",
+    "express": "^4.18.2",
     "nodemon": "^3.0.1"
+  },
+  "devDependencies": {
+    "prisma": "^6.15.0"
   }
 }
